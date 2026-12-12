@@ -1,0 +1,1162 @@
+<!DOCTYPE html>
+<html lang="es" class="no-js">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Xioccolato · Postres gourmet en Monterrey</title>
+<meta name="description" content="Xioccolato: postres gourmet hechos a mano en Monterrey. Pretzels con chocolate y mazapán, tortugas de nuez y cajas de regalo. Catálogo navideño.">
+<meta name="theme-color" content="#7a0012">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&family=Italiana&family=Playfair+Display+SC:wght@400;700&family=Special+Elite&display=swap" rel="stylesheet">
+<script>
+  document.documentElement.classList.replace('no-js', 'js');
+  // Intenta cargar la foto con varias extensiones; si ninguna existe, deja un espacio bonito.
+  var EXTENSIONES = ['jpg', 'jpeg', 'png', 'webp'];
+  function sinFoto(img) {
+    var i = Number(img.dataset.intento || 0) + 1;
+    if (i < EXTENSIONES.length) {
+      img.dataset.intento = i;
+      img.src = 'fotos/' + img.dataset.base + '.' + EXTENSIONES[i];
+      return;
+    }
+    var d = document.createElement('div');
+    d.className = 'foto-vacia';
+    d.innerHTML = '<svg aria-hidden="true"><use href="#' + img.dataset.icono + '"/></svg>' +
+      '<span>Tu foto aquí</span><small>fotos/' + img.dataset.base + '.jpg</small>';
+    img.replaceWith(d);
+  }
+</script>
+<style>
+  :root {
+    --vino: #7a0012;
+    --hueso: #f3f1ec;
+    --oliva: #a3a51e;
+    --choco: #3a1d12;
+    --rojo: #b3121f;
+    --nav-h: 68px;
+    --titulo: "Italiana", "Playfair Display SC", Georgia, serif;
+    --sc: "Playfair Display SC", Georgia, serif;
+    --maquina: "Special Elite", "Courier Prime", "Courier New", monospace;
+    --texto: "Courier Prime", "Courier New", monospace;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    font-family: var(--texto);
+    font-size: 16px;
+    line-height: 1.6;
+    color: var(--choco);
+    background: var(--hueso);
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+  img { max-width: 100%; display: block; }
+  a { color: inherit; }
+  section { scroll-margin-top: calc(var(--nav-h) - 4px); }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .sprite { display: none; }
+
+  /* ---------- Botones ---------- */
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: .5em;
+    font-family: var(--texto); font-weight: 700; font-size: .85rem;
+    text-transform: uppercase; letter-spacing: .14em; text-decoration: none;
+    padding: .95em 1.7em; border-radius: 999px; border: 1.5px solid transparent;
+    cursor: pointer;
+    transition: transform .25s ease, background-color .25s ease, color .25s ease, box-shadow .25s ease;
+  }
+  .btn:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(0,0,0,.18); }
+  .btn:active { transform: translateY(0) scale(.97); }
+  .btn:focus-visible, .tab:focus-visible, .cant button:focus-visible { outline: 2px dashed var(--oliva); outline-offset: 3px; }
+  .btn-claro { background: var(--hueso); color: var(--vino); }
+  .btn-claro:hover { background: #fff; }
+  .btn-borde { border-color: var(--hueso); color: var(--hueso); background: transparent; }
+  .btn-borde:hover { background: var(--hueso); color: var(--vino); }
+  .btn-vino { background: var(--vino); color: var(--hueso); }
+  .btn-vino:hover { background: var(--rojo); }
+  .btn-oliva { background: var(--oliva); color: var(--choco); }
+  .btn-oliva:hover { background: #b5b72a; }
+  .btn-chico { font-size: .74rem; padding: .7em 1.3em; }
+
+  @keyframes pop { 0% { transform: scale(1); } 35% { transform: scale(1.28); } 65% { transform: scale(.94); } 100% { transform: scale(1); } }
+  .pop { animation: pop .45s cubic-bezier(.3,1.6,.5,1); }
+
+  /* ---------- Menú ---------- */
+  .nav {
+    position: fixed; inset: 0 0 auto 0; z-index: 50;
+    height: var(--nav-h);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 clamp(16px, 4vw, 48px);
+    color: var(--hueso);
+    transition: background-color .4s ease, color .4s ease, box-shadow .4s ease;
+  }
+  .nav.solido {
+    background: rgba(243, 241, 236, .96);
+    color: var(--vino);
+    box-shadow: 0 2px 18px rgba(58, 29, 18, .12);
+    -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+  }
+  .logo {
+    display: flex; flex-direction: column; text-decoration: none;
+    font-family: var(--titulo); font-size: .95rem; line-height: 1.02;
+    letter-spacing: .5em; text-indent: .5em;
+  }
+  .logo span { display: block; }
+  .nav-links { display: flex; align-items: center; gap: clamp(14px, 3vw, 34px); }
+  .nav-links a {
+    text-decoration: none; font-size: .8rem; letter-spacing: .16em; text-transform: uppercase;
+    position: relative; padding: 4px 0;
+  }
+  .nav-links a::after {
+    content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 1px;
+    background: currentColor; transform: scaleX(0); transform-origin: left; transition: transform .3s ease;
+  }
+  .nav-links a:hover::after { transform: scaleX(1); }
+  .nav-pedido { display: inline-flex; align-items: center; gap: 8px; }
+  .contador {
+    display: inline-grid; place-items: center;
+    min-width: 22px; height: 22px; padding: 0 6px; border-radius: 99px;
+    background: var(--oliva); color: var(--choco); font-weight: 700; font-size: .75rem; letter-spacing: 0;
+  }
+
+  /* ---------- Portada ---------- */
+  .hero {
+    position: relative; min-height: 100vh; min-height: 100svh;
+    background: var(--vino); color: var(--hueso);
+    overflow: hidden;
+    display: flex; align-items: center;
+    padding: calc(var(--nav-h) + 24px) clamp(20px, 5vw, 64px) 72px;
+  }
+  .hero::before {
+    content: ""; position: absolute; inset: 0;
+    background: radial-gradient(ellipse at 70% 40%, rgba(179, 18, 31, .45), transparent 60%);
+    pointer-events: none;
+  }
+  #nieve { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1; }
+  .hero-grid {
+    position: relative; z-index: 2;
+    width: 100%; max-width: 1200px; margin: 0 auto;
+    display: grid; grid-template-columns: 1.05fr 1fr; gap: clamp(16px, 4vw, 56px); align-items: center;
+  }
+  .kicker {
+    font-family: var(--maquina); font-size: .95rem; letter-spacing: .06em; margin: 0 0 14px;
+  }
+  .hero .kicker { color: var(--oliva); }
+  .titulo-hero {
+    font-family: var(--titulo); font-weight: 400;
+    font-size: clamp(3.1rem, 9vw, 7.4rem); line-height: .92;
+    text-transform: uppercase; letter-spacing: .03em;
+    margin: 0;
+  }
+  .titulo-hero .linea { display: block; }
+  .letra { display: inline-block; }
+  .js .letra { opacity: 0; transform: translateY(.35em) rotate(4deg); animation: letra .7s cubic-bezier(.2,.8,.2,1) forwards; animation-delay: var(--d); }
+  @keyframes letra { to { opacity: 1; transform: none; } }
+  .mono { width: clamp(110px, 14vw, 150px); height: auto; margin: 14px 0 6px; overflow: visible; }
+  .mono path, .mono circle { fill: none; stroke: var(--oliva); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+  .js .mono path, .js .mono circle { stroke-dasharray: 1; stroke-dashoffset: 1; animation: dibujar 1.6s ease forwards; }
+  .mono .p1 { animation-delay: 1.4s !important; }
+  .mono .p2 { animation-delay: 1.8s !important; }
+  .mono .p3 { animation-delay: 2.2s !important; }
+  .mono .p4 { animation-delay: 2.4s !important; }
+  .mono .p5 { animation-delay: 2.1s !important; }
+  @keyframes dibujar { to { stroke-dashoffset: 0; } }
+  .sub {
+    font-family: var(--sc); font-size: clamp(1.05rem, 2.2vw, 1.35rem); letter-spacing: .08em; margin: 0 0 30px;
+  }
+  .hero-botones { display: flex; flex-wrap: wrap; gap: 12px; }
+  .js .aparece { opacity: 0; animation: aparece 1s ease forwards; animation-delay: var(--d, 2s); }
+  @keyframes aparece { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+
+  .arbol { width: 100%; max-width: 480px; margin: 0 auto; display: block; overflow: visible; }
+  .arbol .trazo { fill: none; stroke: var(--hueso); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .arbol .guirnalda { fill: none; stroke: var(--oliva); stroke-width: 1.6; stroke-dasharray: 2 6; stroke-linecap: round; }
+  .arbol .etiqueta { font-family: var(--maquina); font-size: 15px; fill: var(--hueso); }
+  .arbol .flecha { fill: none; stroke: var(--hueso); stroke-width: 1.2; stroke-linecap: round; opacity: .85; }
+  .arbol .producto { color: var(--hueso); }
+  .arbol .producto.dorado { color: var(--oliva); }
+  .js .arbol .colgante { opacity: 0; animation: colgar .8s cubic-bezier(.3,1.5,.5,1) forwards; animation-delay: var(--d); transform-box: fill-box; transform-origin: center top; }
+  @keyframes colgar { from { opacity: 0; transform: translateY(-14px) scale(.7); } to { opacity: 1; transform: none; } }
+  .arbol .balanceo { transform-box: fill-box; transform-origin: center top; animation: balanceo 4s ease-in-out infinite; }
+  @keyframes balanceo { 0%, 100% { transform: rotate(-3deg); } 50% { transform: rotate(3deg); } }
+
+  .desliza {
+    position: absolute; z-index: 2; left: 50%; bottom: 18px; transform: translateX(-50%);
+    font-family: var(--maquina); font-size: .8rem; color: var(--hueso); opacity: .75; text-decoration: none;
+    display: flex; flex-direction: column; align-items: center; gap: 2px;
+  }
+  .desliza span:last-child { animation: rebote 1.8s ease-in-out infinite; }
+  @keyframes rebote { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(6px); } }
+
+  /* ---------- Secciones generales ---------- */
+  .bloque { padding: clamp(64px, 10vw, 120px) clamp(20px, 5vw, 64px); position: relative; }
+  .bloque.vino { background: var(--vino); color: var(--hueso); }
+  .bloque.hueso { background: var(--hueso); color: var(--choco); }
+  .contenedor { max-width: 1100px; margin: 0 auto; }
+  .encabezado { text-align: center; margin-bottom: clamp(32px, 5vw, 52px); }
+  .encabezado .kicker { display: inline-flex; align-items: center; gap: 8px; }
+  .encabezado .kicker svg { width: 28px; height: 28px; }
+  .hueso .encabezado .kicker { color: var(--oliva); }
+  .vino .encabezado .kicker { color: var(--oliva); }
+  h2.titulo {
+    font-family: var(--titulo); font-weight: 400; text-transform: uppercase;
+    font-size: clamp(2.5rem, 7vw, 4.8rem); line-height: 1; letter-spacing: .04em; margin: 0;
+  }
+  .hueso h2.titulo { color: var(--vino); }
+  .vino h2.titulo { color: var(--hueso); }
+  .bajada { font-family: var(--maquina); margin: 12px auto 0; max-width: 560px; opacity: .85; }
+
+  .js .reveal { opacity: 0; transform: translateY(40px); transition: opacity .9s ease, transform .9s cubic-bezier(.2,.8,.2,1); }
+  .js .reveal.visible { opacity: 1; transform: none; }
+
+  /* Máquina de escribir */
+  .tw .ch { opacity: 0; }
+  .tw .ch.on { opacity: 1; }
+  .tw .ch.cursor { box-shadow: 2px 0 0 currentColor; }
+  .no-js .tw .ch, .tw.listo .ch { opacity: 1; }
+
+  /* ---------- Frase ---------- */
+  .frase { text-align: center; }
+  .frase .icono-frase { width: 54px; height: 54px; color: var(--rojo); margin: 0 auto 18px; }
+  .frase p.tw {
+    font-family: var(--maquina); color: var(--vino);
+    font-size: clamp(1.3rem, 3.4vw, 2.1rem); line-height: 1.45; margin: 0 auto 6px; max-width: 820px;
+  }
+  .firma { font-family: var(--titulo); font-size: 1.4rem; letter-spacing: .3em; color: var(--oliva); margin-top: 22px; text-transform: uppercase; }
+
+  /* ---------- Catálogo ---------- */
+  .tabs {
+    position: relative; display: flex; justify-content: center; gap: 4px;
+    max-width: 520px; margin: 0 auto 34px;
+    background: rgba(243, 241, 236, .1); border: 1px solid rgba(243, 241, 236, .35);
+    border-radius: 999px; padding: 5px;
+  }
+  .tab {
+    position: relative; z-index: 1; flex: 1;
+    font-family: var(--texto); font-weight: 700; font-size: .85rem; letter-spacing: .1em; text-transform: uppercase;
+    background: none; border: 0; color: var(--hueso); padding: 12px 8px; border-radius: 999px; cursor: pointer;
+    transition: color .35s ease;
+  }
+  .tab[aria-selected="true"] { color: var(--vino); }
+  .tab-indicador {
+    position: absolute; z-index: 0; top: 5px; bottom: 5px; left: 0; width: 0;
+    background: var(--hueso); border-radius: 999px;
+    transition: transform .45s cubic-bezier(.3,1.3,.5,1), width .45s cubic-bezier(.3,1.3,.5,1);
+  }
+  .panel { display: none; }
+  .panel.activo { display: block; animation: panel .6s cubic-bezier(.2,.8,.2,1); }
+  @keyframes panel { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
+  .tarjeta-producto {
+    background: var(--hueso); color: var(--choco); border-radius: 6px;
+    display: grid; grid-template-columns: 1fr 1.25fr; overflow: hidden;
+    box-shadow: 0 20px 50px rgba(0,0,0,.25);
+  }
+  .producto-info {
+    padding: clamp(28px, 4vw, 48px); border-right: 1px dashed rgba(58, 29, 18, .3);
+    display: flex; flex-direction: column; justify-content: center;
+  }
+  .producto-info svg { width: 110px; height: 110px; color: var(--vino); margin-bottom: 10px; }
+  .producto-info h3 {
+    font-family: var(--titulo); font-weight: 400; text-transform: uppercase; letter-spacing: .05em;
+    font-size: clamp(2.2rem, 5vw, 3.2rem); color: var(--vino); margin: 0 0 10px; line-height: 1;
+  }
+  .producto-info p { margin: 0; }
+  .producto-info .nota-mano { font-family: var(--maquina); color: var(--rojo); margin-top: 16px; transform: rotate(-2deg); }
+  .opciones { padding: clamp(18px, 3vw, 36px) clamp(20px, 4vw, 48px); display: flex; flex-direction: column; justify-content: center; }
+  .opcion {
+    display: grid; grid-template-columns: 1fr auto; gap: 6px 18px; align-items: center;
+    padding: 20px 0; border-bottom: 1px dashed rgba(58, 29, 18, .3);
+  }
+  .opcion:last-child { border-bottom: 0; }
+  .opcion h4 { font-family: var(--sc); font-weight: 700; font-size: 1.2rem; margin: 0; color: var(--choco); }
+  .opcion .detalle { grid-column: 1 / -1; font-size: .9rem; margin: -2px 0 4px; opacity: .85; }
+  .precio { font-family: var(--sc); font-size: 1.45rem; color: var(--rojo); white-space: nowrap; }
+  .precio small { font-size: .8rem; color: var(--choco); opacity: .7; margin-left: 2px; }
+  .opcion .btn { grid-column: 2; grid-row: 1 / span 2; }
+  .opcion .precio-fila { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+
+  /* ---------- Galería ---------- */
+  .cuadricula {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(3px, .6vw, 6px);
+    max-width: 935px; margin: 0 auto;
+  }
+  .celda { position: relative; aspect-ratio: 1 / 1; overflow: hidden; background: #e6e2da; }
+  .celda img { width: 100%; height: 100%; object-fit: cover; transition: transform .8s cubic-bezier(.2,.8,.2,1); }
+  .celda:hover img { transform: scale(1.07); }
+  .foto-vacia {
+    width: 100%; height: 100%;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
+    background: #ebe7df; color: var(--vino); text-align: center; padding: 8%;
+    border: 1px dashed rgba(122, 0, 18, .35);
+    transition: transform .8s cubic-bezier(.2,.8,.2,1);
+  }
+  .celda:hover .foto-vacia { transform: scale(1.05); }
+  .foto-vacia svg { width: 42%; height: 42%; }
+  .foto-vacia span { font-family: var(--maquina); font-size: clamp(.6rem, 2.4vw, .95rem); }
+  .foto-vacia small { font-size: clamp(.5rem, 1.8vw, .72rem); opacity: .7; word-break: break-all; }
+  .celda-frase {
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    padding: 10%; text-align: center;
+  }
+  .celda-frase.f-vino { background: var(--vino); color: var(--hueso); }
+  .celda-frase.f-hueso { background: #fbfaf7; color: var(--vino); border: 1px solid rgba(122, 0, 18, .15); }
+  .celda-frase.f-choco { background: var(--choco); color: var(--hueso); }
+  .celda-frase .tw { font-family: var(--maquina); font-size: clamp(.68rem, 2.6vw, 1.2rem); line-height: 1.4; margin: 0; }
+  .celda-frase .mini { width: 26%; height: 26%; color: var(--oliva); margin-bottom: 8%; }
+  .celda-frase .gran { font-family: var(--titulo); text-transform: uppercase; font-size: clamp(1rem, 4.6vw, 2.2rem); line-height: 1; letter-spacing: .04em; }
+  .celda-frase .peq { font-family: var(--sc); font-size: clamp(.55rem, 1.8vw, .85rem); margin-top: 8%; color: var(--oliva); letter-spacing: .1em; }
+  .galeria-pie { text-align: center; margin-top: 36px; }
+
+  /* ---------- Pedido ---------- */
+  .pedido-grid { display: grid; grid-template-columns: 1fr 1.1fr; gap: clamp(18px, 3vw, 32px); align-items: start; }
+  .caja { background: var(--hueso); color: var(--choco); border-radius: 6px; padding: clamp(22px, 3.5vw, 36px); box-shadow: 0 20px 50px rgba(0,0,0,.25); }
+  .caja h3 { font-family: var(--titulo); font-weight: 400; text-transform: uppercase; letter-spacing: .06em; font-size: 1.9rem; color: var(--vino); margin: 0 0 16px; }
+  .lista-carrito { list-style: none; margin: 0; padding: 0; }
+  .item {
+    display: grid; grid-template-columns: 1fr auto; gap: 6px 12px; align-items: center;
+    padding: 14px 0; border-bottom: 1px dashed rgba(58, 29, 18, .3);
+    animation: panel .4s ease;
+  }
+  .item-nombre { font-weight: 700; line-height: 1.3; }
+  .item-unit { font-size: .82rem; opacity: .75; }
+  .item-sub { font-family: var(--sc); color: var(--rojo); font-size: 1.1rem; text-align: right; }
+  .cant { display: inline-flex; align-items: center; gap: 10px; }
+  .cant button {
+    width: 34px; height: 34px; border-radius: 50%; border: 1.5px solid var(--vino); background: transparent;
+    color: var(--vino); font-size: 1.2rem; line-height: 1; cursor: pointer; font-family: var(--texto);
+    transition: background-color .2s ease, color .2s ease, transform .2s ease;
+  }
+  .cant button:hover { background: var(--vino); color: var(--hueso); }
+  .cant button:active { transform: scale(.9); }
+  .cant output { min-width: 22px; text-align: center; font-weight: 700; }
+  .vacio { text-align: center; padding: 24px 0 8px; font-family: var(--maquina); }
+  .vacio svg { width: 64px; height: 64px; color: var(--oliva); display: block; margin: 0 auto 10px; }
+  .vacio a { color: var(--vino); }
+  .total {
+    display: flex; justify-content: space-between; align-items: baseline;
+    margin-top: 18px; padding-top: 14px; border-top: 2px solid var(--vino);
+    font-family: var(--sc); font-size: 1.15rem;
+  }
+  .total strong { font-size: 1.7rem; color: var(--vino); }
+  .vaciar { background: none; border: 0; color: var(--choco); opacity: .65; text-decoration: underline; cursor: pointer; font-family: var(--texto); font-size: .85rem; margin-top: 10px; padding: 0; }
+  .vaciar:hover { opacity: 1; }
+
+  .campo { margin-bottom: 16px; }
+  .campo label, .campo legend { display: block; font-weight: 700; font-size: .85rem; letter-spacing: .08em; text-transform: uppercase; margin-bottom: 6px; padding: 0; }
+  .campo input, .campo textarea {
+    width: 100%; font-family: var(--texto); font-size: 1rem; color: var(--choco);
+    background: #fff; border: 1px solid rgba(58, 29, 18, .3); border-radius: 4px; padding: 12px 14px;
+    transition: border-color .2s ease, box-shadow .2s ease;
+  }
+  .campo input:focus, .campo textarea:focus { outline: none; border-color: var(--vino); box-shadow: 0 0 0 3px rgba(122, 0, 18, .15); }
+  .campo textarea { min-height: 90px; resize: vertical; }
+  fieldset.campo { border: 0; margin: 0 0 16px; padding: 0; min-width: 0; }
+  .dos { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .opciones-entrega { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .opciones-entrega label { margin: 0; text-transform: none; letter-spacing: 0; font-size: 1rem; }
+  .opciones-entrega input { position: absolute; opacity: 0; pointer-events: none; }
+  .opciones-entrega span {
+    display: block; text-align: center; padding: 12px 8px; border-radius: 4px; cursor: pointer;
+    border: 1.5px solid rgba(58, 29, 18, .3); background: #fff; font-weight: 400;
+    transition: all .25s ease;
+  }
+  .opciones-entrega input:checked + span { border-color: var(--vino); background: var(--vino); color: var(--hueso); }
+  .opciones-entrega input:focus-visible + span { outline: 2px dashed var(--oliva); outline-offset: 2px; }
+  .oculto { display: none; }
+  .error { color: var(--rojo); font-weight: 700; min-height: 1.4em; margin: 4px 0 10px; font-size: .92rem; }
+  .btn-whatsapp { width: 100%; font-size: .9rem; padding: 1.1em 1.4em; }
+  .btn-whatsapp svg { width: 20px; height: 20px; }
+  .aviso { font-size: .82rem; opacity: .75; text-align: center; margin: 12px 0 0; }
+
+  /* ---------- Contacto ---------- */
+  .contacto-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; max-width: 820px; margin: 0 auto; }
+  .contacto-tarjeta {
+    display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center;
+    padding: 34px 24px; border: 1px solid rgba(122, 0, 18, .25); border-radius: 6px; background: #fbfaf7;
+    text-decoration: none; transition: transform .3s ease, box-shadow .3s ease, border-color .3s ease;
+  }
+  .contacto-tarjeta:hover { transform: translateY(-4px); box-shadow: 0 14px 30px rgba(58, 29, 18, .12); border-color: var(--vino); }
+  .contacto-tarjeta svg { width: 42px; height: 42px; color: var(--vino); }
+  .contacto-tarjeta .medio { font-size: .8rem; letter-spacing: .16em; text-transform: uppercase; opacity: .7; }
+  .contacto-tarjeta .dato { font-family: var(--sc); font-size: 1.35rem; color: var(--vino); }
+  .ciudad { text-align: center; font-family: var(--maquina); margin-top: 30px; color: var(--vino); }
+
+  /* ---------- Pie ---------- */
+  footer { background: var(--choco); color: var(--hueso); text-align: center; padding: 56px 20px 36px; }
+  footer .logo { align-items: center; font-size: 1.4rem; margin-bottom: 18px; }
+  footer p { margin: 4px 0; font-size: .9rem; opacity: .8; }
+  footer .acebo { width: 40px; height: 40px; color: var(--oliva); margin: 0 auto 16px; }
+  footer nav { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px 22px; margin: 20px 0; }
+  footer nav a { font-size: .8rem; letter-spacing: .14em; text-transform: uppercase; text-decoration: none; opacity: .85; }
+  footer nav a:hover { opacity: 1; text-decoration: underline; }
+
+  /* ---------- Aviso flotante ---------- */
+  .toast {
+    position: fixed; z-index: 60; left: 50%; bottom: 20px;
+    transform: translate(-50%, 140%);
+    background: var(--choco); color: var(--hueso); padding: 12px 20px; border-radius: 999px;
+    font-size: .9rem; box-shadow: 0 10px 30px rgba(0,0,0,.3);
+    display: flex; align-items: center; gap: 12px; max-width: calc(100% - 32px);
+    transition: transform .45s cubic-bezier(.3,1.4,.5,1);
+  }
+  .toast.ver { transform: translate(-50%, 0); }
+  .toast a { color: var(--oliva); font-weight: 700; white-space: nowrap; }
+
+  /* ---------- Celular ---------- */
+  @media (max-width: 860px) {
+    .hero { padding-bottom: 64px; }
+    .hero-grid { grid-template-columns: 1fr; text-align: center; gap: 8px; }
+    .hero-botones { justify-content: center; }
+    .mono { margin-left: auto; margin-right: auto; display: block; }
+    .arbol { max-width: 400px; }
+    .tarjeta-producto { grid-template-columns: 1fr; }
+    .producto-info { border-right: 0; border-bottom: 1px dashed rgba(58, 29, 18, .3); text-align: center; align-items: center; }
+    .producto-info svg { width: 84px; height: 84px; }
+    .pedido-grid { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 560px) {
+    :root { --nav-h: 60px; }
+    .logo { font-size: .78rem; }
+    .nav-links { gap: 14px; }
+    .nav-links a { font-size: .7rem; letter-spacing: .1em; }
+    .opcion { grid-template-columns: 1fr; }
+    .opcion .btn { grid-column: 1; grid-row: auto; width: 100%; margin-top: 6px; }
+    .dos, .contacto-grid { grid-template-columns: 1fr; }
+    .tab { font-size: .74rem; letter-spacing: .06em; padding: 11px 4px; }
+    .celda-frase { padding: 8%; }
+    .celda-frase .mini { display: none; }
+  }
+  @media (max-width: 370px) {
+    .nav-links .solo-ancho { display: none; }
+  }
+
+  /* ---------- Menos movimiento ---------- */
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { animation: none !important; transition-duration: .01ms !important; }
+    .js .reveal, .js .letra, .js .aparece, .js .arbol .colgante { opacity: 1 !important; transform: none !important; }
+    .js .mono path, .js .mono circle { stroke-dashoffset: 0 !important; }
+    .celda:hover img, .celda:hover .foto-vacia { transform: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Ilustraciones en línea fina -->
+<svg class="sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <symbol id="i-pretzel" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M20 46 C6 42 5 19 21 16 C29 14.5 32 23 32 30 C32 23 35 14.5 43 16 C59 19 58 42 44 46 C38 48 34 41 32 35 C30 41 26 48 20 46 Z"/>
+    <path d="M22 52 L41 30 M42 52 L23 30"/>
+    <path d="M17 26 l2 1 M45 24 l2 -1 M27 20 l1 2"/>
+  </symbol>
+  <symbol id="i-tortuga" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <ellipse cx="32" cy="36" rx="18" ry="12"/>
+    <path d="M17 34 q3.5 -4 7 0 t7 0 t7 0 t7 0 t4 -1"/>
+    <path d="M20 40 q4 3 8 0 t8 0 t8 0"/>
+    <ellipse cx="32" cy="21" rx="6" ry="4.5"/>
+    <ellipse cx="13" cy="27" rx="5" ry="3" transform="rotate(-30 13 27)"/>
+    <ellipse cx="51" cy="27" rx="5" ry="3" transform="rotate(30 51 27)"/>
+    <ellipse cx="14" cy="47" rx="5" ry="3" transform="rotate(30 14 47)"/>
+    <ellipse cx="50" cy="47" rx="5" ry="3" transform="rotate(-30 50 47)"/>
+  </symbol>
+  <symbol id="i-caja" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="12" y="27" width="40" height="27" rx="1"/>
+    <rect x="9" y="20" width="46" height="8" rx="1"/>
+    <path d="M32 20 V54"/>
+    <path d="M32 20 C25 8 15 11 20 17 C23 20.5 29 20 32 20 C35 20 41 20.5 44 17 C49 11 39 8 32 20 Z"/>
+    <path d="M30 21 L25 30 M34 21 L39 30"/>
+  </symbol>
+  <symbol id="i-mazapan" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <ellipse cx="32" cy="40" rx="20" ry="8"/>
+    <path d="M12 40 V30 C12 25 52 25 52 30 V40"/>
+    <ellipse cx="32" cy="30" rx="20" ry="6"/>
+    <path d="M24 29 l2 1 M36 28 l2 1 M30 32 l1 1 M41 31 l1 1 M20 31 l1 1"/>
+  </symbol>
+  <symbol id="i-bolsa" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M19 26 L45 26 L50 56 L14 56 Z"/>
+    <path d="M24 26 C21 17 28 13 32 21 C36 13 43 17 40 26"/>
+    <path d="M27 24 L32 21 L37 24"/>
+    <circle cx="32" cy="41" r="7"/>
+    <path d="M29 41 h6"/>
+  </symbol>
+  <symbol id="i-acebo" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M32 34 C25 27 14 29 7 23 C12 30 8 35 12 41 C19 37 26 41 32 34 Z"/>
+    <path d="M32 34 C39 27 50 29 57 23 C52 30 56 35 52 41 C45 37 38 41 32 34 Z"/>
+    <path d="M12 41 L32 34 L52 41"/>
+    <circle cx="29" cy="39" r="3.2"/><circle cx="35.5" cy="40" r="3.2"/><circle cx="32" cy="45" r="3.2"/>
+  </symbol>
+  <symbol id="i-whatsapp" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M10 54 L14 42 C8 31 12 17 24 11 C36 5 51 11 55 24 C59 37 50 51 36 53 C30 54 25 53 21 50 Z"/>
+    <path d="M24 23 C24 21 27 20 28 22 L30 27 C30 28 28 29 28 30 C30 34 32 36 36 38 C37 38 38 36 39 36 L43 38 C45 39 44 42 42 43 C34 44 22 33 24 23 Z"/>
+  </symbol>
+  <symbol id="i-instagram" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="10" y="10" width="44" height="44" rx="13"/>
+    <circle cx="32" cy="32" r="10.5"/>
+    <circle cx="45" cy="19" r="1.6"/>
+  </symbol>
+</svg>
+
+<!-- 1. Menú -->
+<header class="nav" id="nav">
+  <a class="logo" href="#inicio" aria-label="Xioccolato, inicio"><span>XIO</span><span>CCO</span><span>LATO</span></a>
+  <nav class="nav-links" aria-label="Principal">
+    <a href="#catalogo">Catálogo</a>
+    <a href="#catalogo" class="solo-ancho" data-abrir-tab="cajas">Regalos</a>
+    <a href="#pedido" class="nav-pedido">Mi pedido <span class="contador" id="contador" aria-label="productos en tu pedido">0</span></a>
+  </nav>
+</header>
+
+<main>
+
+<!-- 2. Portada -->
+<section class="hero" id="inicio">
+  <canvas id="nieve" aria-hidden="true"></canvas>
+  <div class="hero-grid">
+    <div data-parallax="0.28">
+      <p class="kicker aparece" style="--d:.1s">Xioccolato · Monterrey</p>
+      <h1 class="titulo-hero" aria-label="Catálogo navideño">
+        <span class="linea" data-letras aria-hidden="true">Catálogo</span>
+        <span class="linea" data-letras aria-hidden="true">navideño</span>
+      </h1>
+      <svg class="mono" viewBox="0 0 140 90" aria-hidden="true">
+        <path class="p1" pathLength="1" d="M70 34 C56 12 28 2 20 16 C12 30 34 44 70 34"/>
+        <path class="p2" pathLength="1" d="M70 34 C84 12 112 2 120 16 C128 30 106 44 70 34"/>
+        <circle class="p5" pathLength="1" cx="70" cy="34" r="6"/>
+        <path class="p3" pathLength="1" d="M66 39 C60 52 52 64 40 82"/>
+        <path class="p4" pathLength="1" d="M74 39 C80 52 90 66 104 82"/>
+      </svg>
+      <p class="sub aparece" style="--d:1.9s">Postres gourmet · Christmas 2025</p>
+      <div class="hero-botones aparece" style="--d:2.3s">
+        <a class="btn btn-claro" href="#catalogo">Ver catálogo</a>
+        <a class="btn btn-borde" href="#pedido">Hacer pedido</a>
+      </div>
+    </div>
+
+    <div data-parallax="0.12">
+      <svg class="arbol" viewBox="0 0 400 420" role="img" aria-label="Árbol de Navidad decorado con pretzels, tortugas, bolsitas, cajas y mazapanes">
+        <defs>
+          <marker id="punta" viewBox="0 0 8 8" refX="6" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M0 0 L7 4 L0 8" fill="none" stroke="#f3f1ec" stroke-width="1.3" stroke-linecap="round"/>
+          </marker>
+        </defs>
+        <!-- estrella -->
+        <path d="M200 16 L206 31 L222 32 L210 42 L214 57 L200 48 L186 57 L190 42 L178 32 L194 31 Z" fill="#a3a51e" stroke="#a3a51e" stroke-width="1.5" stroke-linejoin="round"/>
+        <!-- árbol -->
+        <path class="trazo" d="M200 62 L150 140 L172 140 L120 228 L148 228 L90 330 L310 330 L252 228 L280 228 L228 140 L250 140 Z"/>
+        <path class="trazo" d="M186 330 V362 H214 V330"/>
+        <path class="trazo" d="M110 364 H290" opacity=".5"/>
+        <path class="guirnalda" d="M163 120 Q200 142 237 118"/>
+        <path class="guirnalda" d="M136 206 Q200 236 264 204"/>
+        <path class="guirnalda" d="M110 296 Q200 330 290 294"/>
+        <!-- esferas -->
+        <g fill="#b3121f" stroke="#f3f1ec" stroke-width="1.2">
+          <circle class="colgante" style="--d:1.2s" cx="214" cy="134" r="5"/>
+          <circle class="colgante" style="--d:1.5s" cx="198" cy="226" r="5"/>
+          <circle class="colgante" style="--d:1.8s" cx="122" cy="314" r="5"/>
+          <circle class="colgante" style="--d:2.0s" cx="282" cy="316" r="5"/>
+          <circle class="colgante" style="--d:1.6s" cx="244" cy="212" r="5"/>
+          <circle class="colgante" style="--d:1.9s" cx="200" cy="300" r="5"/>
+        </g>
+        <!-- productos -->
+        <g class="colgante" style="--d:1.0s"><g class="balanceo"><use class="producto dorado" href="#i-pretzel" x="171" y="80" width="38" height="38"/></g></g>
+        <g class="colgante" style="--d:1.3s"><g class="balanceo" style="animation-delay:-1s"><use class="producto" href="#i-tortuga" x="204" y="152" width="42" height="42"/></g></g>
+        <g class="colgante" style="--d:1.4s"><g class="balanceo" style="animation-delay:-2s"><use class="producto dorado" href="#i-bolsa" x="146" y="162" width="38" height="38"/></g></g>
+        <g class="colgante" style="--d:1.7s"><g class="balanceo" style="animation-delay:-.5s"><use class="producto" href="#i-caja" x="128" y="252" width="46" height="46"/></g></g>
+        <g class="colgante" style="--d:1.9s"><g class="balanceo" style="animation-delay:-1.5s"><use class="producto dorado" href="#i-mazapan" x="230" y="256" width="42" height="42"/></g></g>
+        <g class="colgante" style="--d:2.1s"><use class="producto" href="#i-caja" x="236" y="322" width="44" height="44"/></g>
+        <g class="colgante" style="--d:2.2s"><use class="producto dorado" href="#i-bolsa" x="128" y="328" width="36" height="36"/></g>
+        <!-- etiquetas a mano -->
+        <g class="colgante" style="--d:2.5s">
+          <text class="etiqueta" x="22" y="74" transform="rotate(-5 22 74)">pretzels</text>
+          <path class="flecha" marker-end="url(#punta)" d="M90 80 Q130 72 166 96"/>
+        </g>
+        <g class="colgante" style="--d:2.7s">
+          <text class="etiqueta" x="388" y="140" text-anchor="end" transform="rotate(4 388 140)">tortugas</text>
+          <path class="flecha" marker-end="url(#punta)" d="M318 148 Q285 150 250 168"/>
+        </g>
+        <g class="colgante" style="--d:2.9s">
+          <text class="etiqueta" x="8" y="164" transform="rotate(-3 8 164)">bolsitas</text>
+          <path class="flecha" marker-end="url(#punta)" d="M72 172 Q110 186 142 182"/>
+        </g>
+        <g class="colgante" style="--d:3.1s">
+          <text class="etiqueta" x="14" y="262" transform="rotate(-4 14 262)">cajas</text>
+          <path class="flecha" marker-end="url(#punta)" d="M58 268 Q92 266 124 274"/>
+        </g>
+        <g class="colgante" style="--d:3.3s">
+          <text class="etiqueta" x="396" y="240" text-anchor="end" transform="rotate(3 396 240)">mazapanes</text>
+          <path class="flecha" marker-end="url(#punta)" d="M330 250 Q300 258 276 272"/>
+        </g>
+        <g class="colgante" style="--d:3.5s">
+          <text class="etiqueta" x="380" y="402" text-anchor="end" transform="rotate(-3 380 402)">detallitos que se comen</text>
+          <path class="flecha" marker-end="url(#punta)" d="M300 386 Q292 378 280 366"/>
+        </g>
+      </svg>
+    </div>
+  </div>
+  <a class="desliza" href="#frase" aria-label="Bajar"><span>desliza</span><span>↓</span></a>
+</section>
+
+<!-- 3. Frase -->
+<section class="bloque hueso frase" id="frase">
+  <div class="contenedor reveal" data-tw-grupo>
+    <svg class="icono-frase" aria-hidden="true"><use href="#i-acebo"/></svg>
+    <p class="tw">La Navidad sabe diferente cuando creces.</p>
+    <p class="tw">Pequeños momentos, grandes recuerdos.</p>
+    <p class="tw">Todos con chocolate.</p>
+    <div class="firma">Xioccolato</div>
+  </div>
+</section>
+
+<!-- 4. Catálogo -->
+<section class="bloque vino" id="catalogo">
+  <div class="contenedor">
+    <div class="encabezado reveal">
+      <p class="kicker"><svg aria-hidden="true"><use href="#i-acebo"/></svg> Hecho a mano en Monterrey</p>
+      <h2 class="titulo">Catálogo</h2>
+    </div>
+    <div class="reveal">
+      <div class="tabs" role="tablist" aria-label="Productos">
+        <span class="tab-indicador" aria-hidden="true"></span>
+      </div>
+      <div id="paneles"></div>
+    </div>
+  </div>
+</section>
+
+<!-- 5. Galería -->
+<section class="bloque hueso" id="galeria">
+  <div class="contenedor">
+    <div class="encabezado reveal">
+      <p class="kicker"><svg aria-hidden="true"><use href="#i-instagram"/></svg> @xioccolato.mx</p>
+      <h2 class="titulo">Regalos que se comen</h2>
+    </div>
+    <div class="cuadricula reveal">
+      <div class="celda"><img src="fotos/foto1.jpg" data-base="foto1" data-icono="i-pretzel" alt="Pretzels cubiertos de chocolate" loading="lazy" onerror="sinFoto(this)"></div>
+      <div class="celda celda-frase f-vino" data-tw-grupo>
+        <svg class="mini" aria-hidden="true"><use href="#i-acebo"/></svg>
+        <p class="tw">Navidad es traer detallitos que se comen.</p>
+      </div>
+      <div class="celda"><img src="fotos/foto2.jpg" data-base="foto2" data-icono="i-tortuga" alt="Tortugas de chocolate, caramelo y nuez" loading="lazy" onerror="sinFoto(this)"></div>
+
+      <div class="celda celda-frase f-hueso" data-tw-grupo>
+        <p class="tw">¿Qué horas son? Mmm.. las tortugas con mazapán</p>
+      </div>
+      <div class="celda"><img src="fotos/foto3.jpg" data-base="foto3" data-icono="i-caja" alt="Caja mix de regalo" loading="lazy" onerror="sinFoto(this)"></div>
+      <div class="celda celda-frase f-vino">
+        <span class="gran">Catálogo<br>navideño</span>
+        <span class="peq">Christmas 2025</span>
+      </div>
+
+      <div class="celda"><img src="fotos/foto4.jpg" data-base="foto4" data-icono="i-mazapan" alt="Mazapanes" loading="lazy" onerror="sinFoto(this)"></div>
+      <div class="celda celda-frase f-choco" data-tw-grupo>
+        <svg class="mini" aria-hidden="true"><use href="#i-caja"/></svg>
+        <p class="tw">Pequeños momentos, grandes recuerdos.</p>
+      </div>
+      <div class="celda"><img src="fotos/foto5.jpg" data-base="foto5" data-icono="i-bolsa" alt="Bolsas de pretzels para regalo" loading="lazy" onerror="sinFoto(this)"></div>
+    </div>
+    <div class="galeria-pie reveal">
+      <a class="btn btn-vino" href="https://www.instagram.com/xioccolato.mx/" target="_blank" rel="noopener">Ver más en Instagram</a>
+    </div>
+  </div>
+</section>
+
+<!-- 6. Pedido -->
+<section class="bloque vino" id="pedido">
+  <div class="contenedor">
+    <div class="encabezado reveal">
+      <p class="kicker"><svg aria-hidden="true"><use href="#i-caja"/></svg> Arma tu pedido</p>
+      <h2 class="titulo">Mi pedido</h2>
+      <p class="bajada">Agrega tus postres, llena tus datos y te mandamos directo a WhatsApp con todo escrito.</p>
+    </div>
+
+    <div class="pedido-grid">
+      <div class="caja reveal">
+        <h3>Tu carrito</h3>
+        <ul class="lista-carrito" id="lista-carrito"></ul>
+        <div class="total"><span>Total</span><strong id="total">$0 mxn</strong></div>
+        <button type="button" class="vaciar" id="vaciar">Vaciar pedido</button>
+      </div>
+
+      <form class="caja reveal" id="form-pedido" novalidate>
+        <h3>Tus datos</h3>
+        <div class="dos">
+          <div class="campo">
+            <label for="nombre">Nombre</label>
+            <input id="nombre" name="nombre" autocomplete="name" required>
+          </div>
+          <div class="campo">
+            <label for="telefono">Teléfono</label>
+            <input id="telefono" name="telefono" type="tel" inputmode="tel" autocomplete="tel" required>
+          </div>
+        </div>
+        <div class="campo">
+          <label for="fecha">Fecha de entrega</label>
+          <input id="fecha" name="fecha" type="date" required>
+        </div>
+        <fieldset class="campo">
+          <legend>Entrega</legend>
+          <div class="opciones-entrega">
+            <label><input type="radio" name="entrega" value="Recoger" checked><span>Recoger</span></label>
+            <label><input type="radio" name="entrega" value="A domicilio"><span>A domicilio</span></label>
+          </div>
+        </fieldset>
+        <div class="campo oculto" id="campo-direccion">
+          <label for="direccion">Dirección de entrega</label>
+          <input id="direccion" name="direccion" autocomplete="street-address" placeholder="Calle, número, colonia">
+        </div>
+        <div class="campo">
+          <label for="notas">Notas</label>
+          <textarea id="notas" name="notas" placeholder="Ej. es para regalo, mensaje en la tarjeta, horario…"></textarea>
+        </div>
+        <p class="error" id="error" role="alert"></p>
+        <button type="submit" class="btn btn-oliva btn-whatsapp">
+          <svg aria-hidden="true"><use href="#i-whatsapp"/></svg> Enviar pedido por WhatsApp
+        </button>
+        <p class="aviso">Se abrirá WhatsApp con tu pedido escrito. Solo revisa y presiona enviar.</p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- 7. Contacto -->
+<section class="bloque hueso" id="contacto">
+  <div class="contenedor">
+    <div class="encabezado reveal">
+      <p class="kicker"><svg aria-hidden="true"><use href="#i-acebo"/></svg> Platiquemos</p>
+      <h2 class="titulo">Contacto</h2>
+    </div>
+    <div class="contacto-grid reveal">
+      <a class="contacto-tarjeta" href="https://wa.me/528180941359" target="_blank" rel="noopener">
+        <svg aria-hidden="true"><use href="#i-whatsapp"/></svg>
+        <span class="medio">WhatsApp</span>
+        <span class="dato">+52 81 8094 1359</span>
+      </a>
+      <a class="contacto-tarjeta" href="https://www.instagram.com/xioccolato.mx/" target="_blank" rel="noopener">
+        <svg aria-hidden="true"><use href="#i-instagram"/></svg>
+        <span class="medio">Instagram</span>
+        <span class="dato">@xioccolato.mx</span>
+      </a>
+    </div>
+    <p class="ciudad reveal">Monterrey, Nuevo León</p>
+  </div>
+</section>
+
+</main>
+
+<!-- 8. Pie -->
+<footer>
+  <svg class="acebo" aria-hidden="true"><use href="#i-acebo"/></svg>
+  <a class="logo" href="#inicio" aria-label="Xioccolato, inicio"><span>XIO</span><span>CCO</span><span>LATO</span></a>
+  <p>Postres gourmet hechos a mano · Monterrey</p>
+  <nav aria-label="Pie de página">
+    <a href="#catalogo">Catálogo</a>
+    <a href="#galeria">Galería</a>
+    <a href="#pedido">Mi pedido</a>
+    <a href="#contacto">Contacto</a>
+  </nav>
+  <p>© <span id="anio">2025</span> Xioccolato. Todos los derechos reservados.</p>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"><span id="toast-texto"></span><a href="#pedido">Ver pedido</a></div>
+
+<script>
+(function () {
+  'use strict';
+  var $ = function (s, c) { return (c || document).querySelector(s); };
+  var $$ = function (s, c) { return Array.prototype.slice.call((c || document).querySelectorAll(s)); };
+  var menosMovimiento = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var WHATSAPP = '528180941359';
+  var CLAVE = 'xioccolato-carrito';
+
+  /* ---------- Catálogo ---------- */
+  var CATALOGO = [
+    { clave: 'pretzels', titulo: 'Pretzels', icono: 'i-pretzel',
+      desc: 'Cubiertos de chocolate y mazapán.', nota: 'crujientes, dulces y saladitos',
+      opciones: [
+        { id: 'pretzel-150', nombre: 'Bolsa 150 g', precio: 125 },
+        { id: 'pretzel-300', nombre: 'Bolsa 300 g', precio: 225 }
+      ] },
+    { clave: 'tortugas', titulo: 'Tortugas', icono: 'i-tortuga',
+      desc: 'Cubiertas de chocolate, con caramelo y nuez tostada.', nota: 'las favoritas de la casa',
+      opciones: [
+        { id: 'tortuga-5', nombre: 'Caja 5 pzs', precio: 220 },
+        { id: 'tortuga-12', nombre: 'Caja 12 pzs', precio: 440 }
+      ] },
+    { clave: 'cajas', titulo: 'Cajas mix', icono: 'i-caja',
+      desc: 'Un poquito de todo, listas para regalar.', nota: 'el regalo que nadie olvida',
+      opciones: [
+        { id: 'caja-grande', nombre: 'Caja grande', precio: 210, detalle: '15 pretzels, 1 tortuga, 5 minitortugas, 1 mazapán y 1 galleta' },
+        { id: 'caja-chica', nombre: 'Caja chica', precio: 135, detalle: '10 pretzels, 5 minitortugas y 1 mazapán' }
+      ] }
+  ];
+  var OPCIONES = {};
+  CATALOGO.forEach(function (p) {
+    p.opciones.forEach(function (o) {
+      OPCIONES[o.id] = { nombre: p.titulo + ' · ' + o.nombre, precio: o.precio };
+    });
+  });
+
+  function dinero(n) { return '$' + n.toLocaleString('es-MX') + ' mxn'; }
+  function esc(t) { return String(t).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+
+  var tablist = $('.tabs');
+  var indicador = $('.tab-indicador');
+  var paneles = $('#paneles');
+
+  CATALOGO.forEach(function (p, i) {
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'tab';
+    b.id = 'tab-' + p.clave;
+    b.setAttribute('role', 'tab');
+    b.setAttribute('aria-controls', 'panel-' + p.clave);
+    b.setAttribute('aria-selected', i === 0 ? 'true' : 'false');
+    b.tabIndex = i === 0 ? 0 : -1;
+    b.dataset.tab = p.clave;
+    b.textContent = p.titulo;
+    tablist.appendChild(b);
+
+    var opciones = p.opciones.map(function (o) {
+      return '<div class="opcion">' +
+        '<div class="precio-fila"><h4>' + esc(o.nombre) + '</h4>' +
+        '<span class="precio">$' + o.precio + '<small>mxn</small></span></div>' +
+        (o.detalle ? '<p class="detalle">' + esc(o.detalle) + '</p>' : '') +
+        '<button type="button" class="btn btn-vino btn-chico" data-agregar="' + o.id + '" aria-label="Agregar ' + esc(p.titulo + ' ' + o.nombre) + '">Agregar</button>' +
+        '</div>';
+    }).join('');
+
+    var panel = document.createElement('div');
+    panel.className = 'panel' + (i === 0 ? ' activo' : '');
+    panel.id = 'panel-' + p.clave;
+    panel.setAttribute('role', 'tabpanel');
+    panel.setAttribute('aria-labelledby', 'tab-' + p.clave);
+    panel.innerHTML = '<div class="tarjeta-producto">' +
+      '<div class="producto-info"><svg aria-hidden="true"><use href="#' + p.icono + '"/></svg>' +
+      '<h3>' + esc(p.titulo) + '</h3><p>' + esc(p.desc) + '</p>' +
+      '<p class="nota-mano">— ' + esc(p.nota) + '</p></div>' +
+      '<div class="opciones">' + opciones + '</div></div>';
+    paneles.appendChild(panel);
+  });
+
+  function moverIndicador() {
+    var activo = $('.tab[aria-selected="true"]');
+    if (!activo) return;
+    indicador.style.width = activo.offsetWidth + 'px';
+    indicador.style.transform = 'translateX(' + activo.offsetLeft + 'px)';
+  }
+  function activarTab(clave, enfocar) {
+    $$('.tab').forEach(function (t) {
+      var si = t.dataset.tab === clave;
+      t.setAttribute('aria-selected', si ? 'true' : 'false');
+      t.tabIndex = si ? 0 : -1;
+      if (si && enfocar) t.focus();
+    });
+    $$('.panel').forEach(function (p) { p.classList.toggle('activo', p.id === 'panel-' + clave); });
+    moverIndicador();
+  }
+  tablist.addEventListener('click', function (e) {
+    var t = e.target.closest('.tab');
+    if (t) activarTab(t.dataset.tab);
+  });
+  tablist.addEventListener('keydown', function (e) {
+    if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+    var tabs = $$('.tab');
+    var i = tabs.indexOf(document.activeElement);
+    if (i < 0) return;
+    i = (i + (e.key === 'ArrowRight' ? 1 : -1) + tabs.length) % tabs.length;
+    activarTab(tabs[i].dataset.tab, true);
+  });
+  window.addEventListener('resize', moverIndicador);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(moverIndicador);
+  moverIndicador();
+
+  $$('[data-abrir-tab]').forEach(function (a) {
+    a.addEventListener('click', function () { activarTab(a.dataset.abrirTab); });
+  });
+
+  /* ---------- Carrito ---------- */
+  var carrito = {};
+  try {
+    var guardado = JSON.parse(localStorage.getItem(CLAVE) || '{}');
+    Object.keys(guardado).forEach(function (id) {
+      var n = parseInt(guardado[id], 10);
+      if (OPCIONES[id] && n > 0) carrito[id] = Math.min(n, 99);
+    });
+  } catch (e) { carrito = {}; }
+
+  function guardar() {
+    try { localStorage.setItem(CLAVE, JSON.stringify(carrito)); } catch (e) { /* modo privado */ }
+  }
+  function totales() {
+    var piezas = 0, total = 0;
+    Object.keys(carrito).forEach(function (id) {
+      piezas += carrito[id];
+      total += carrito[id] * OPCIONES[id].precio;
+    });
+    return { piezas: piezas, total: total };
+  }
+
+  var lista = $('#lista-carrito');
+  var contador = $('#contador');
+  function pintarCarrito() {
+    var ids = Object.keys(carrito);
+    var t = totales();
+    contador.textContent = t.piezas;
+    $('#total').textContent = dinero(t.total);
+    $('#vaciar').style.display = ids.length ? '' : 'none';
+    if (!ids.length) {
+      lista.innerHTML = '<li class="vacio"><svg aria-hidden="true"><use href="#i-bolsa"/></svg>Tu pedido está vacío.<br><a href="#catalogo">Agrega algo del catálogo ↑</a></li>';
+      return;
+    }
+    lista.innerHTML = ids.map(function (id) {
+      var o = OPCIONES[id], n = carrito[id];
+      return '<li class="item">' +
+        '<div><div class="item-nombre">' + esc(o.nombre) + '</div><div class="item-unit">' + dinero(o.precio) + ' c/u</div></div>' +
+        '<div class="item-sub">' + dinero(o.precio * n) + '</div>' +
+        '<div class="cant">' +
+          '<button type="button" data-menos="' + id + '" aria-label="Quitar uno de ' + esc(o.nombre) + '">−</button>' +
+          '<output aria-live="polite">' + n + '</output>' +
+          '<button type="button" data-mas="' + id + '" aria-label="Agregar uno de ' + esc(o.nombre) + '">+</button>' +
+        '</div></li>';
+    }).join('');
+  }
+
+  function animarPop(el) {
+    if (!el || menosMovimiento) return;
+    el.classList.remove('pop');
+    void el.offsetWidth;
+    el.classList.add('pop');
+  }
+  var toast = $('#toast'), toastTimer;
+  function avisar(texto) {
+    $('#toast-texto').textContent = texto;
+    toast.classList.add('ver');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toast.classList.remove('ver'); }, 2600);
+  }
+
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-agregar],[data-mas],[data-menos]');
+    if (!b) return;
+    var id = b.dataset.agregar || b.dataset.mas || b.dataset.menos;
+    if (!OPCIONES[id]) return;
+    if (b.dataset.menos) {
+      carrito[id] = (carrito[id] || 0) - 1;
+      if (carrito[id] <= 0) delete carrito[id];
+    } else {
+      carrito[id] = Math.min((carrito[id] || 0) + 1, 99);
+    }
+    guardar();
+    pintarCarrito();
+    animarPop(contador);
+    if (b.dataset.agregar) {
+      animarPop(b);
+      avisar('Agregado: ' + OPCIONES[id].nombre);
+    }
+  });
+  $('#vaciar').addEventListener('click', function () {
+    carrito = {};
+    guardar();
+    pintarCarrito();
+  });
+  pintarCarrito();
+
+  /* ---------- Formulario ---------- */
+  var form = $('#form-pedido');
+  var fecha = $('#fecha');
+  var hoy = new Date();
+  function dos(n) { return (n < 10 ? '0' : '') + n; }
+  fecha.min = hoy.getFullYear() + '-' + dos(hoy.getMonth() + 1) + '-' + dos(hoy.getDate());
+
+  var campoDir = $('#campo-direccion'), direccion = $('#direccion');
+  $$('input[name="entrega"]').forEach(function (r) {
+    r.addEventListener('change', function () {
+      var domicilio = form.entrega.value === 'A domicilio';
+      campoDir.classList.toggle('oculto', !domicilio);
+      direccion.required = domicilio;
+    });
+  });
+
+  function fechaBonita(v) {
+    var p = v.split('-');
+    var d = new Date(+p[0], +p[1] - 1, +p[2]);
+    return d.toLocaleDateString('es-MX', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+  }
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var error = $('#error');
+    error.textContent = '';
+    var ids = Object.keys(carrito);
+    if (!ids.length) {
+      error.textContent = 'Tu pedido está vacío. Agrega al menos un postre del catálogo.';
+      return;
+    }
+    var faltan = $$('input[required]', form).filter(function (i) { return !i.value.trim(); });
+    if (faltan.length) {
+      error.textContent = 'Por favor completa: ' + faltan.map(function (i) { return $('label[for="' + i.id + '"]').textContent.toLowerCase(); }).join(', ') + '.';
+      faltan[0].focus();
+      return;
+    }
+    if (fecha.value < fecha.min) {
+      error.textContent = 'La fecha de entrega no puede ser anterior a hoy.';
+      fecha.focus();
+      return;
+    }
+
+    var t = totales();
+    var lineas = ['¡Hola Xioccolato! 🎄 Quiero hacer un pedido:', ''];
+    ids.forEach(function (id) {
+      var o = OPCIONES[id];
+      lineas.push('• ' + carrito[id] + ' × ' + o.nombre + ' — ' + dinero(o.precio * carrito[id]));
+    });
+    lineas.push('', '*Total: ' + dinero(t.total) + '*', '');
+    lineas.push('Nombre: ' + form.nombre.value.trim());
+    lineas.push('Teléfono: ' + form.telefono.value.trim());
+    lineas.push('Fecha de entrega: ' + fechaBonita(fecha.value));
+    lineas.push('Entrega: ' + form.entrega.value);
+    if (form.entrega.value === 'A domicilio') lineas.push('Dirección: ' + direccion.value.trim());
+    if (form.notas.value.trim()) lineas.push('Notas: ' + form.notas.value.trim());
+
+    var url = 'https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent(lineas.join('\n'));
+    window.open(url, '_blank', 'noopener');
+  });
+
+  /* ---------- Menú sólido + parallax ---------- */
+  var nav = $('#nav');
+  var capasParallax = $$('[data-parallax]');
+  var hero = $('.hero');
+  var pendiente = false;
+  function alHacerScroll() {
+    pendiente = false;
+    var y = window.scrollY;
+    nav.classList.toggle('solido', y > 40);
+    if (!menosMovimiento && y < hero.offsetHeight) {
+      capasParallax.forEach(function (c) {
+        c.style.transform = 'translate3d(0,' + (y * parseFloat(c.dataset.parallax)).toFixed(1) + 'px,0)';
+      });
+    }
+  }
+  window.addEventListener('scroll', function () {
+    if (!pendiente) { pendiente = true; requestAnimationFrame(alHacerScroll); }
+  }, { passive: true });
+  alHacerScroll();
+
+  /* ---------- Título letra por letra ---------- */
+  var n = 0;
+  $$('[data-letras]').forEach(function (linea) {
+    var texto = linea.textContent.trim();
+    linea.innerHTML = Array.prototype.map.call(texto, function (c) {
+      return '<span class="letra" style="--d:' + (0.25 + 0.07 * n++).toFixed(2) + 's">' + esc(c) + '</span>';
+    }).join('');
+  });
+
+  /* ---------- Máquina de escribir ---------- */
+  function prepararTw(el) {
+    var texto = el.textContent.trim();
+    el.innerHTML = '<span class="sr">' + esc(texto) + '</span>' +
+      Array.prototype.map.call(texto, function (c) { return '<span class="ch" aria-hidden="true">' + esc(c) + '</span>'; }).join('');
+  }
+  function escribir(el) {
+    return new Promise(function (listo) {
+      var chs = $$('.ch', el), i = 0;
+      (function paso() {
+        if (i > 0) chs[i - 1].classList.remove('cursor');
+        if (i >= chs.length) { el.classList.add('listo'); listo(); return; }
+        var c = chs[i];
+        c.classList.add('on', 'cursor');
+        i++;
+        setTimeout(paso, /[.,?!]/.test(c.textContent) ? 260 : 42);
+      })();
+    });
+  }
+  var grupos = $$('[data-tw-grupo]');
+  if (!menosMovimiento && 'IntersectionObserver' in window) {
+    grupos.forEach(function (g) { $$('.tw', g).forEach(prepararTw); });
+    var obsTw = new IntersectionObserver(function (entradas) {
+      entradas.forEach(function (en) {
+        if (!en.isIntersecting) return;
+        obsTw.unobserve(en.target);
+        var frases = $$('.tw', en.target);
+        frases.reduce(function (cadena, f) {
+          return cadena.then(function () { return escribir(f); }).then(function () {
+            return new Promise(function (r) { setTimeout(r, 220); });
+          });
+        }, new Promise(function (r) { setTimeout(r, 350); }));
+      });
+    }, { threshold: 0.5 });
+    grupos.forEach(function (g) { obsTw.observe(g); });
+  }
+
+  /* ---------- Secciones que aparecen ---------- */
+  var reveals = $$('.reveal');
+  if ('IntersectionObserver' in window && !menosMovimiento) {
+    var obs = new IntersectionObserver(function (entradas) {
+      entradas.forEach(function (en) {
+        if (en.isIntersecting) { en.target.classList.add('visible'); obs.unobserve(en.target); }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+    reveals.forEach(function (r) { obs.observe(r); });
+  } else {
+    reveals.forEach(function (r) { r.classList.add('visible'); });
+  }
+
+  /* ---------- Nieve ---------- */
+  var lienzo = $('#nieve'), ctx = lienzo.getContext('2d');
+  var copos = [], ancho = 0, alto = 0, corriendo = false, visible = true;
+  function medir() {
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    ancho = hero.clientWidth; alto = hero.clientHeight;
+    lienzo.width = ancho * dpr; lienzo.height = alto * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    var cantidad = Math.round(Math.min(110, ancho / 12));
+    copos = [];
+    for (var i = 0; i < cantidad; i++) {
+      copos.push({ x: Math.random() * ancho, y: Math.random() * alto, r: Math.random() * 2.2 + .6,
+        v: Math.random() * .6 + .3, fase: Math.random() * Math.PI * 2, o: Math.random() * .5 + .35 });
+    }
+  }
+  function dibujarNieve(mover) {
+    ctx.clearRect(0, 0, ancho, alto);
+    for (var i = 0; i < copos.length; i++) {
+      var c = copos[i];
+      if (mover) {
+        c.fase += .01;
+        c.y += c.v;
+        c.x += Math.sin(c.fase) * .35;
+        if (c.y > alto + 5) { c.y = -5; c.x = Math.random() * ancho; }
+      }
+      ctx.beginPath();
+      ctx.arc(c.x, c.y, c.r, 0, Math.PI * 2);
+      ctx.fillStyle = 'rgba(243,241,236,' + c.o + ')';
+      ctx.fill();
+    }
+  }
+  function cuadro() {
+    if (!visible || document.hidden) { corriendo = false; return; }
+    dibujarNieve(true);
+    requestAnimationFrame(cuadro);
+  }
+  function arrancar() {
+    if (menosMovimiento) { dibujarNieve(false); return; }
+    if (!corriendo) { corriendo = true; requestAnimationFrame(cuadro); }
+  }
+  medir();
+  arrancar();
+  var resizeTimer;
+  window.addEventListener('resize', function () {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(function () { medir(); arrancar(); }, 200);
+  });
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function (e) { visible = e[0].isIntersecting; if (visible) arrancar(); }).observe(hero);
+  }
+  document.addEventListener('visibilitychange', function () { if (!document.hidden) arrancar(); });
+
+  $('#anio').textContent = new Date().getFullYear();
+})();
+</script>
+</body>
+</html>
