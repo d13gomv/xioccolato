@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#7a0012">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&family=Italiana&family=Playfair+Display+SC:wght@400;700&family=Special+Elite&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&family=Jost:wght@300;400;500;600&family=Italiana&family=Playfair+Display+SC:wght@400;700&family=Special+Elite&display=swap" rel="stylesheet">
 <script>
   document.documentElement.classList.replace('no-js', 'js');
   // Intenta cargar la foto con varias extensiones; si ninguna existe, deja un espacio bonito.
@@ -33,12 +33,12 @@
     --hueso: #f3f1ec;
     --oliva: #a3a51e;
     --choco: #3a1d12;
-    --rojo: #b3121f;
+    --rojo: #94001a; /* tono del mismo vino, para hover y precios */
     --nav-h: 68px;
     --titulo: "Italiana", "Playfair Display SC", Georgia, serif;
     --sc: "Playfair Display SC", Georgia, serif;
     --maquina: "Special Elite", "Courier Prime", "Courier New", monospace;
-    --texto: "Courier Prime", "Courier New", monospace;
+    --texto: "Jost", "Segoe UI", system-ui, sans-serif;
   }
   *, *::before, *::after { box-sizing: border-box; }
   html { scroll-behavior: smooth; }
@@ -146,11 +146,11 @@
   .hero .kicker { color: var(--oliva); }
   .titulo-hero {
     font-family: var(--titulo); font-weight: 400;
-    font-size: clamp(3.1rem, 9vw, 7.4rem); line-height: .92;
+    font-size: clamp(2.8rem, 7vw, 6.4rem); line-height: .92;
     text-transform: uppercase; letter-spacing: .03em;
     margin: 0;
   }
-  .titulo-hero .linea { display: block; }
+  .titulo-hero .linea { display: block; white-space: nowrap; }
   .letra { display: inline-block; }
   .js .letra { opacity: 0; transform: translateY(.35em) rotate(4deg); animation: letra .7s cubic-bezier(.2,.8,.2,1) forwards; animation-delay: var(--d); }
   @keyframes letra { to { opacity: 1; transform: none; } }
@@ -527,7 +527,7 @@
         <path class="p3" pathLength="1" d="M66 39 C60 52 52 64 40 82"/>
         <path class="p4" pathLength="1" d="M74 39 C80 52 90 66 104 82"/>
       </svg>
-      <p class="sub aparece" style="--d:1.9s">Postres gourmet · Christmas 2025</p>
+      <p class="sub aparece" style="--d:1.9s">Postres gourmet</p>
       <div class="hero-botones aparece" style="--d:2.3s">
         <a class="btn btn-claro" href="#catalogo">Ver catálogo</a>
         <a class="btn btn-borde" href="#pedido">Hacer pedido</a>
@@ -551,7 +551,7 @@
         <path class="guirnalda" d="M136 206 Q200 236 264 204"/>
         <path class="guirnalda" d="M110 296 Q200 330 290 294"/>
         <!-- esferas -->
-        <g fill="#b3121f" stroke="#f3f1ec" stroke-width="1.2">
+        <g fill="#a3a51e" stroke="#f3f1ec" stroke-width="1.2">
           <circle class="colgante" style="--d:1.2s" cx="214" cy="134" r="5"/>
           <circle class="colgante" style="--d:1.5s" cx="198" cy="226" r="5"/>
           <circle class="colgante" style="--d:1.8s" cx="122" cy="314" r="5"/>
@@ -646,7 +646,7 @@
       <div class="celda"><img src="fotos/foto3.jpg" data-base="foto3" data-icono="i-caja" alt="Caja mix de regalo" loading="lazy" onerror="sinFoto(this)"></div>
       <div class="celda celda-frase f-vino">
         <span class="gran">Catálogo<br>navideño</span>
-        <span class="peq">Christmas 2025</span>
+        <span class="peq">Postres gourmet</span>
       </div>
 
       <div class="celda"><img src="fotos/foto4.jpg" data-base="foto4" data-icono="i-mazapan" alt="Mazapanes" loading="lazy" onerror="sinFoto(this)"></div>
